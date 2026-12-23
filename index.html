@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Una carta de Navidad para ti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo: #9e1b2f; --vino: #6d0f20; --verde: #0f3b2e;
+      --oro: #d9b25f; --crema: #fbf4e6; --tinta: #3a2a22;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: Lora, Georgia, serif;
+      color: var(--crema);
+      background: radial-gradient(circle at 50% 20%, #1d5c46, var(--verde) 45%, #071d17) fixed;
+      overflow-x: hidden;
+    }
+    h1, h2, .firma { font-family: "Great Vibes", cursive; font-weight: 400; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--oro); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    #nieve { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    #nieve i {
+      position: absolute; top: -24px; font-style: normal; color: #fff;
+      animation: caer linear infinite;
+    }
+    @keyframes caer { to { transform: translate(40px, 105vh) rotate(360deg); } }
+
+    #musica {
+      position: fixed; right: 14px; bottom: 14px; z-index: 6;
+      border: 1px solid var(--oro); border-radius: 30px;
+      background: var(--vino); color: var(--crema); padding: 8px 14px;
+    }
+    #inicio {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 30px;
+      padding: 24px; text-align: center;
+    }
+    #inicio h1 { font-size: clamp(2.6rem, 9vw, 4.2rem); margin: 0; color: var(--oro); }
+    #sobre {
+      position: relative; width: min(340px, 86vw); aspect-ratio: 3 / 2;
+      border: 0; padding: 0; background: var(--vino); border-radius: 8px;
+      box-shadow: 0 25px 50px #0008; perspective: 900px;
+      animation: flotar 3s ease-in-out infinite;
+    }
+    @keyframes flotar { 50% { transform: translateY(-10px); } }
+    #sobre span { position: absolute; display: block; }
+    .frente {
+      inset: 0; background: var(--rojo);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 8px; z-index: 2;
+    }
+    .solapa {
+      inset: 0 0 35% 0; background: linear-gradient(#b82a40, #8d1528);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top; transition: transform .7s; z-index: 3;
+    }
+    .sello {
+      left: calc(50% - 32px); top: calc(65% - 32px); width: 64px; height: 64px;
+      border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f5dc98, var(--oro) 60%, #a07a2c);
+      color: var(--vino); font-size: 30px; line-height: 64px; z-index: 4;
+      transition: opacity .3s;
+    }
+    .hoja {
+      left: 8%; right: 8%; top: 10%; bottom: 8%; background: var(--crema);
+      border-radius: 4px; z-index: 1; transition: transform .7s .5s;
+    }
+    #sobre.abierto { animation: none; }
+    #sobre.abierto .solapa { transform: rotateX(180deg); z-index: 0; }
+    #sobre.abierto .sello { opacity: 0; }
+    #sobre.abierto .hoja { transform: translateY(-55%); }
+
+    #album { max-width: 860px; margin: auto; padding: 48px 20px 70px; text-align: center; animation: entrar .8s both; }
+    @keyframes entrar { from { opacity: 0; transform: translateY(40px); } }
+    #album h2 { font-size: clamp(2.6rem, 9vw, 4.4rem); margin: 0; color: var(--oro); }
+    #album > p { font-style: italic; line-height: 1.7; }
+    .fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 26px; margin-top: 36px; }
+    @media (min-width: 700px) { .fotos { grid-template-columns: repeat(3, 1fr); } }
+    .polaroid {
+      background: var(--crema); color: var(--tinta); border: 0; border-radius: 4px;
+      padding: 10px 10px 12px; box-shadow: 0 14px 28px #0007;
+      transform: rotate(-3deg); transition: transform .25s;
+    }
+    .polaroid:nth-child(even) { transform: rotate(3deg); }
+    .polaroid:hover { transform: scale(1.06); }
+    .marco {
+      aspect-ratio: 1; display: grid; place-items: center;
+      background: linear-gradient(135deg, #e9dcc0, #d8c49c);
+      font-size: 2.6rem; overflow: hidden;
+    }
+    .marco img { width: 100%; height: 100%; object-fit: cover; }
+    .polaroid b { display: block; margin-top: 10px; font: 400 1.6rem "Great Vibes", cursive; }
+
+    .reproductor { margin: 26px auto 0; max-width: 560px; }
+    .reproductor p { font-size: .9rem; }
+    .reproductor iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--oro); border-radius: 8px; }
+
+    #carta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 34px 16px; }
+    .tarjeta {
+      width: min(460px, 100%); background: var(--crema); color: var(--tinta);
+      text-align: center; padding: 30px 26px; border: 3px solid var(--oro);
+      outline: 10px solid var(--vino); border-radius: 6px;
+      box-shadow: 0 30px 60px #000a; animation: entrar .7s both;
+    }
+    .tarjeta .adorno { font-size: 1.5rem; letter-spacing: 8px; }
+    .tarjeta h2 { font-size: 3rem; margin: 10px 0; color: var(--rojo); }
+    .tarjeta .marco { aspect-ratio: 4 / 5; border: 8px solid #fff; box-shadow: 0 8px 20px #0004; border-radius: 3px; }
+    .tarjeta p { line-height: 1.8; white-space: pre-line; text-align: left; }
+    .firma { font-size: 2rem; color: var(--verde); margin: 8px 0 18px; }
+    .volver { background: var(--rojo); color: var(--crema); border: 0; border-radius: 30px; padding: 12px 26px; }
+  </style>
+</head>
+<body>
+  <div id="nieve" aria-hidden="true"></div>
+
+  <main id="inicio">
+    <h1>Para Salomé &lt;3</h1>
+    <button id="sobre" aria-label="Abrir la carta">
+      <span class="hoja"></span><span class="frente"></span>
+      <span class="solapa"></span><span class="sello">❄</span>
+    </button>
+    <p>Abre el sobre Salitooo 🎄</p>
+  </main>
+
+  <section id="album" hidden>
+    <audio id="musicaFondo" src="Me_va_a_costar.mp3" preload="auto" loop></audio>
+    <h2>Este 2026 para mí fue &lt;3</h2>
+    <p>Y gran parte de lo bonito tuvo que ver contigo.<br>Toca cada foto para abrir su carta.</p>
+    <div class="fotos" id="fotos"></div>
+    <div class="reproductor">
+      <p>Que tengas una linda y Felíz Navidad mi Salomé</p>
+    </div>
+  </section>
+
+  <section id="carta" hidden>
+    <article class="tarjeta">
+      <div class="adorno">🎄✨🎁</div>
+      <h2 id="titulo"></h2>
+      <div class="marco" id="foto"></div>
+      <p id="texto"></p>
+      <div class="firma">Con todo mi cariño</div>
+      <button class="volver" id="volver">← Volver a las fotos</button>
+    </article>
+  </section>
+
+  <script>
+    // IMPORTANTE: foto1.jpeg ... foto6.jpeg deben estar en la misma carpeta que index.html.
+    const CARTAS = [
+      {
+        foto: "foto1.jpeg", icono: "📸", titulo: "Nuestros momentos",
+        texto: `Oye si yo tuviera que quedarme con algo de este año, sin duda serían todos esos momentos que hemos compartido. Desde las cosas de la universidad, los trabajos, el robot o bueno, los 2 robots que hicimos al igual que las preocupaciones de la carrera, hasta aquellas noches en las que me he quedado en tu casa y de alguna manera, siempre hemos encontrado la forma de acompañarnos.
+
+Sé que son pequeños momentos que quizás para otras personas no signifiquen demasiado, pero que para mí tienen un valor enorme. Porque más allá de lo que hacemos, está el hecho de tenerte cerca, de saber que podemos contar el uno con el otro y de encontrar un lugar seguro en medio de tantas cosas que nos han pasado.
+
+Y hay algo que siempre he sentido entre nosotros, ojito aquí no me refiero a algo cursi ni sexual, sino a nuestra conexión difícil de explicar, algo que, aunque las circunstancias cambien, no parece desaparecer. Hemos pasado por tantas cosas, buenas y malas y aun así hay algo que nos mantiene cerca. No sé exactamente cómo explicarlo, pero sé que es algo que valoro muchísimo y que no cambiaría por nada c;`
+      },
+      {
+        foto: "foto2.jpeg", icono: "😂", titulo: "Las risas",
+        texto: `¿Por qué risas? Tus ocurrencias y esos chistes tan bellos jajajajajja pero de verdad me he reído más este año porque hay veces en las que empezamos hablando de cualquier tontería y terminamos riéndonos por cualquier cosa, hasta el punto de preguntarnos qué nos pasa. Esos momentos en los que uno simplemente piensa en “Qué loco, qué bonito es estar aquí, como me lo dijiste en la llamada después de hacer los alfajores.”
+
+Me encanta recordar esas ocasiones en las que no necesitábamos hacer nada extraordinario para pasarla bien. Bastaba con estar juntos, conversar, molestarnos un poquito y disfrutar de lo que estaba pasando.
+
+Y si tengo que elegir una de las mejores partes de este año, definitivamente fueron las vacaciones. Qué bonito fue compartir ese tiempo contigo, sin tantas preocupaciones, disfrutando de nuestra compañía y creando recuerdos que seguramente voy a recordar mucho.
+
+Ojalá nunca perdamos esa capacidad de reírnos juntos, incluso cuando la vida se ponga un poquito complicada como suele ponerse :,)`
+      },
+      {
+        foto: "foto3.jpg", icono: "💜", titulo: "Tu apoyo",
+        texto: `Quiero que sepas que valoro muchísimo todo lo que has hecho por mí. Quizás no siempre te lo digo o no encuentro la manera correcta de expresarlo, pero tu compañía ha significado mucho más de lo que imaginas.
+
+Has estado presente en momentos en los que necesitaba conversar, distraerme, sentirme acompañado o simplemente tener a alguien cerca. Y agradezco cada vez que me has escuchado, cada consejo, cada preocupación y cada pequeño gesto que has tenido conmigo.
+
+De la misma manera, espero haberte demostrado que también puedes encontrar en mí a alguien que te escuche sin juzgarte, que te acompañe cuando las cosas no estén bien y que se alegre sinceramente por tus logros. No siempre tendré todas las respuestas ni podré solucionar lo que te preocupa, pero siempre voy a intentar estar de la manera en que pueda ayudarte.
+
+Quiero que tengas presente algo que a veces me enoja que tu piensas y es eso de que te sientes sola mi salito, no es así, no estás sola. No tienes que esperar a que todo esté bien para acercarte a mí. También puedes contar conmigo en esos días en los que no sabes qué hacer, cuando necesitas desahogarte o simplemente cuando quieres que alguien te escuche.`
+      },
+      {
+        foto: "foto4.jpeg", icono: "✨", titulo: "Aventuras",
+        texto: `Y cómo olvidar todas esas pequeñas aventuras que hemos tenido después de tantas cosas que han pasado entre nosotros. Porque esta etapa también nos ha regalado recuerdos muy bonitos, diferentes a los de antes, pero igual de especiales.
+
+Aquellas noches en las que terminábamos pasando más tiempo juntos del que habíamos planeado, manejando, conversando, recorriendo lugares y dejando que el tiempo pasara sin tanta prisa. Son momentos que disfruté muchísimo y que, sinceramente, me gustaría volver a vivir.
+
+Y es bonito saber que, incluso después de todo, hemos podido seguir creando recuerdos nuevos. Porque no todo tiene que quedarse en lo que alguna vez fuimos sino también podemos valorar lo bonito de lo que somos ahora.`
+      },
+      {
+        foto: "foto5.jpeg", icono: "🎁", titulo: "Feliz Navidad",
+        texto: `Quiero aprovechar esta Navidad para decirte algo que quizás no siempre consigo expresar de la mejor manera, en sí sabes que esta no es la manera de expresarme, pero créeme que lo estoy intentando en hacerlo mejor, expresarme mejor y que mis palabras sean correctas, lindas de leer y gratificantes. Así que yo quería decirte que:
+
+Gracias por este año, por tu amistad, por tu compañía, por las veces que has estado para mí y por permitirme estar también para ti. Gracias por cada conversación, cada risa, cada preocupación compartida y por todos esos momentos que, sin darte cuenta, se han convertido en recuerdos muy importantes para mí.
+
+Sé que este año ha sido un poquito complicado para mí y que, en ocasiones, no ha sido fácil estar tan presente como me habría gustado. Han pasado muchas cosas y todavía tengo esa manera tan complicada que a veces tengo de ser, de sentir y de expresar lo que llevo dentro. Pero quiero que sepas que, cuando estoy contigo, estoy de verdad. Y aunque no siempre encuentre las palabras o los momentos adecuados, mi cariño por ti sigue siendo enorme.
+
+Te quiero muchísimo Salomé. Te aprecio por quien eres, por tu forma de ser, por tu manera de ver la vida y por esa persona increíble que he tenido la oportunidad de conocer. Y no te lo digo porque alguna vez hayas sido mi novia, sino porque creo que cualquier persona que tenga la fortuna de encontrarte en su vida tiene un motivo para sentirse afortunada.`
+      },
+      {
+        foto: "foto6.jpeg", icono: "🎄", titulo: "Descubre tu Journal",
+        texto: `Deseo que esta Navidad esté llena de tranquilidad, alegría y mucho amor. Que puedas disfrutar de tu familia, cumplir tus sueños y encontrar motivos para sonreír incluso en los días difíciles y si de alguna manera lo tienes que afrontar sola, que nunca olvides lo valiosa que eres y todo lo bonito que tienes para ofrecer.
+
+Y sobre todo, quiero que recuerdes que aquí tienes a alguien que te quiere muchísimo, que se preocupa por ti y que desea verte bien. No importa cómo se vayan dando las cosas, espero que nunca dudes de que puedes contar conmigo.
+
+Feliz Navidad, mi Salomé. Gracias por permitirme estar contigo una vez más y por seguir formando parte de mi vida. ❤️`
+      }
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    function ponerFoto(caja, carta) {
+      caja.replaceChildren();
+      const img = document.createElement("img");
+      img.src = carta.foto;
+      img.alt = carta.titulo;
+      img.onerror = () => { caja.textContent = carta.icono; };
+      caja.appendChild(img);
+    }
+
+    CARTAS.forEach((carta, indice) => {
+      const boton = document.createElement("button");
+      boton.className = "polaroid";
+      boton.type = "button";
+
+      const marco = document.createElement("div");
+      marco.className = "marco";
+      marco.textContent = carta.icono;
+
+      const titulo = document.createElement("b");
+      titulo.textContent = carta.titulo;
+
+      boton.append(marco, titulo);
+      ponerFoto(marco, carta);
+      boton.addEventListener("click", () => ir("carta-" + (indice + 1)));
+      $("fotos").appendChild(boton);
+    });
+
+    function mostrar(vista) {
+      const coincide = /^carta-[1-6]$/.test(vista);
+      const carta = coincide ? CARTAS[Number(vista.split("-")[1]) - 1] : null;
+
+      $("inicio").hidden = vista !== "";
+      $("album").hidden = vista !== "album";
+      $("carta").hidden = !carta;
+
+      if (carta) {
+        $("titulo").textContent = carta.titulo;
+        $("texto").textContent = carta.texto;
+        ponerFoto($("foto"), carta);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function ir(vista) {
+      history.pushState(null, "", vista ? "#" + vista : location.pathname);
+      mostrar(vista);
+    }
+
+    function desdeUrl() {
+      const vista = location.hash.slice(1);
+      if (vista === "album" || /^carta-[1-6]$/.test(vista)) mostrar(vista);
+      else mostrar("");
+    }
+
+    window.addEventListener("popstate", desdeUrl);
+    window.addEventListener("hashchange", desdeUrl);
+
+    // MÚSICA DE FONDO: comienza al abrir el sobre.
+const musica = $("musicaFondo");
+
+musica.volume = 0.10; // EDITAR VOLUMEN: de 0.0 a 1.0
+
+$("sobre").addEventListener("click", async () => {
+
+  // Iniciar música inmediatamente al pulsar el sobre.
+  try {
+    await musica.play();
+  } catch (error) {
+    console.log("No se pudo iniciar la música:", error);
+  }
+
+  // Abrir el sobre.
+  $("sobre").classList.add("abierto");
+
+  // Entrar al álbum después de la animación.
+  window.setTimeout(() => ir("album"), 1500);
+});
+    $("volver").addEventListener("click", () => ir("album"));
+
+    // Copitos de nieve: se crean al cargar la página.
+    for (let i = 0; i < 45; i++) {
+      const copo = document.createElement("i");
+      copo.textContent = "❄";
+      copo.style.left = (Math.random() * 100) + "%";
+      copo.style.fontSize = (8 + Math.random() * 14) + "px";
+      copo.style.opacity = (0.3 + Math.random() * 0.6).toString();
+      copo.style.animationDuration = (7 + Math.random() * 10) + "s";
+      copo.style.animationDelay = (-Math.random() * 15) + "s";
+      $("nieve").appendChild(copo);
+    }
+
+    desdeUrl();
+  </script>
+</body>
+</html>
